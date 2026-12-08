@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardianShield — Women & Children Safety Device</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #192444;
+      --text: #f3f6ff;
+      --muted: #9fb0d6;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(135deg, #090d1a, #111a33);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+
+    .login-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #061322;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #052010;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      min-height: 18px;
+    }
+
+    /* App Shell */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(19, 27, 51, 0.9);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .hw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .pill.ok {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .pill.warn {
+      color: #fde047;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 18px 40px;
+    }
+
+    .slide-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .slide-tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .slide-tab.active {
+      background: var(--accent);
+      color: #061322;
+      border-color: transparent;
+    }
+
+    .slide-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .metric-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .metric-val {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    canvas {
+      width: 100%;
+      border-radius: 12px;
+      background: #080d1a;
+      border: 1px solid var(--border);
+    }
+
+    /* SD Card Gallery Styles */
+    .sd-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .size-toggle {
+      display: inline-flex;
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .size-toggle button {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .size-toggle button.active {
+      background: var(--accent);
+      color: #061322;
+    }
+
+    .sd-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sd-grid.small-view {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .sd-grid.large-view {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .sd-card {
+      background: #0b1224;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sd-card img {
+      width: 100%;
+      object-fit: cover;
+      background: #050811;
+      cursor: pointer;
+    }
+
+    .sd-grid.small-view .sd-card img {
+      height: 100px;
+    }
+
+    .sd-grid.large-view .sd-card img {
+      height: 220px;
+    }
+
+    .sd-meta {
+      padding: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sd-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .sd-actions button {
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      flex: 1;
+    }
+
+    /* Lightbox Modal for Large Image */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.88);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 860px;
+      width: 100%;
+      padding: 18px;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #050811;
+    }
+
+    .wifi-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .alert-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fca5a5;
+    }
+
+    .slide-footer-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      gap: 12px;
+    }
+
+    pre {
+      background: #080d1a;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <h1>GuardianShield Sign In</h1>
+      <p>Enter your safety account number and password to access live device slides.</p>
+
+      <label for="accNo">Account Number</label>
+      <input id="accNo" type="text" placeholder="e.g. 98765" required />
+
+      <label for="accPass">Password</label>
+      <input id="accPass" type="password" placeholder="e.g. 12345" required />
+
+      <div id="loginError" class="error-msg"></div>
+      <button type="submit" class="btn-primary">Sign In</button>
+      <p class="muted" style="margin-top:14px; margin-bottom:0;">Demo credentials: Account <strong>98765</strong> / Password <strong>12345</strong></p>
+    </form>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="brand">
+        <span>GuardianShield Safety Hub</span>
+        <span id="activeAccBadge" class="pill ok">Acc: 98765</span>
+      </div>
+      <div class="hw-pills">
+        <span id="espHeaderStatus" class="pill warn">ESP32-CAM: Standby</span>
+        <span class="pill ok">Arduino Uno (Button): Linked</span>
+        <span class="pill ok">NEO-6M GPS: Active</span>
+        <span class="pill ok">Pulse Sensor: Streaming</span>
+        <button id="logoutBtn" class="btn-ghost" style="padding:6px 12px;">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="slide-nav" aria-label="Safety Slides">
+        <button class="slide-tab active" data-slide="0">1. Health & Pulse</button>
+        <button class="slide-tab" data-slide="1">2. ESP32-CAM & SD Card</button>
+        <button class="slide-tab" data-slide="2">3. Location & PIN</button>
+        <button class="slide-tab" data-slide="3">4. AI & 30s SOS</button>
+        <button class="slide-tab" data-slide="4">5. Wi-Fi & Alarm</button>
+      </nav>
+
+      <!-- SLIDE 1 -->
+      <section class="slide-panel" data-panel="0">
+        <h2>Slide 1: Health Analysis & Pulse Rate Monitor</h2>
+        <p class="muted">Monitors real-time heart rate from the pulse sensor and Arduino Uno emergency push-button state.</p>
+
+        <div class="grid-2">
+          <div class="metric-box">
+            <div class="muted">Current Pulse Rate</div>
+            <div id="bpmValue" class="metric-val">78 BPM</div>
+            <div id="bpmStatus" class="muted">Normal resting range (60–100 BPM)</div>
+          </div>
+          <div class="metric-box">
+            <div class="muted">Arduino Uno Push Button (Pin D2)</div>
+            <div id="buttonState" class="metric-val" style="font-size:1.35rem; color:#86efac;">RELEASED (SAFE)</div>
+            <button id="toggleButtonBtn" class="btn-ghost" style="margin-top:8px;">Simulate Push Button Press</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <canvas id="pulseCanvas" height="140"></canvas>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: ESP32-CAM Wi-Fi + SD Card Small & Large Images -->
+      <section class="slide-panel hidden" data-panel="1">
+        <h2>Slide 2: ESP32-CAM Wi-Fi Connection & SD Card Images</h2>
+        <p class="muted">Connect to your ESP32-CAM over Wi-Fi to view live feed, capture photos to SD card, and switch between <strong>Small (Thumbnail)</strong> and <strong>Large (Full-Res)</strong> SD card images.</p>
+
+        <label for="espIpInput">ESP32-CAM Wi-Fi IP Address (e.g., <code>http://192.168.1.50</code>)</label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <input id="espIpInput" type="text" placeholder="http://192.168.1.50" style="margin-bottom:0; flex:1; min-width:220px;" />
+          <button id="connectEspBtn" class="btn-success">Connect ESP32 Wi-Fi</button>
+          <button id="captureSdBtn" class="btn-primary" style="width:auto;">Capture Photo to SD</button>
+          <button id="simCamBtn" class="btn-ghost">Simulated Mode</button>
+        </div>
+
+        <div id="espConnNotice" class="muted" style="margin-bottom:12px;">
+          Mode: <strong>Simulated ESP32-CAM</strong> (Enter your ESP32 IP above to fetch real SD card files over Wi-Fi).
+        </div>
+
+        <!-- Live Stream / Canvas -->
+        <div style="position:relative;">
+          <img id="liveStreamImg" class="hidden" alt="ESP32-CAM Live Stream" style="width:100%; max-height:300px; object-fit:contain; border-radius:12px; background:#080d1a; border:1px solid var(--border);" />
+          <canvas id="camCanvas" height="220"></canvas>
+        </div>
+
+        <div class="grid-2">
+          <div class="metric-box">
+            <div class="muted">AI Vision Detection</div>
+            <div id="visionLabel" style="font-weight:700; margin-top:6px;">Person in frame • Clear surroundings</div>
+          </div>
+          <div class="metric-box">
+            <div class="muted">Trigger Distress Frame</div>
+            <button id="toggleDistressBtn" class="btn-danger" style="margin-top:8px;">Toggle Distress / Threat Flag</button>
+          </div>
+        </div>
+
+        <!-- SD Card Small & Large Image Browser -->
+        <div class="metric-box" style="margin-top:18px;">
+          <div class="sd-toolbar">
+            <div>
+              <strong>ESP32 SD Card Stored Images</strong>
+              <div id="sdCountLabel" class="muted">Showing 4 stored captures</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div class="size-toggle" role="group" aria-label="Image Size Mode">
+                <button id="btnSmallMode" class="active" type="button">Small (Thumbnails)</button>
+                <button id="btnLargeMode" type="button">Large (Full View)</button>
+              </div>
+              <button id="refreshSdBtn" class="btn-ghost" type="button">Refresh SD List</button>
+            </div>
+          </div>
+
+          <div id="sdGallery" class="sd-grid small-view"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide-panel hidden" data-panel="2">
+        <h2>Slide 3: Device & Phone Location Access (PIN Protected)</h2>
+        <p class="muted">NEO-6M GPS module coordinates + phone geolocation permission guarded by PIN <strong>123456</strong>.</p>
+
+        <div class="metric-box">
+          <div class="muted">NEO-6M Hardware GPS Coordinates</div>
+          <div id="gpsCoords" style="font-weight:700; font-size:1.1rem; margin-top:6px;">Lat: 13.5136, Lng: 75.8069 (Tarikere Node)</div>
+        </div>
+
+        <div id="pinGate" class="metric-box" style="margin-top:16px;">
+          <p style="margin-top:0;"><strong>Do you want to allow access to phone's location?</strong></p>
+          <p class="muted">Enter safety PIN to unlock phone location tracking (Demo PIN: <code>123456</code>).</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input id="locPinInput" type="password" maxlength="6" placeholder="Enter PIN (123456)" style="max-width:200px; margin-bottom:0;" />
+            <button id="unlockLocBtn" class="btn-success">Allow & Track Phone Location</button>
+          </div>
+          <div id="pinError" class="error-msg" style="margin-top:8px; margin-bottom:0;"></div>
+        </div>
+
+        <div id="phoneLocBox" class="metric-box hidden" style="margin-top:16px;">
+          <div class="muted">Phone Location Status</div>
+          <div id="phoneCoords" style="font-weight:700; margin-top:6px;">Requesting phone location...</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide-panel hidden" data-panel="3">
+        <h2>Slide 4: AI Multi-Sensor Analysis & 30-Second SOS Dispatch</h2>
+        <p class="muted">Combines ESP32-CAM vision, pulse spikes, and Arduino button state. If danger is detected and unconfirmed for 30s, emergency services are dispatched.</p>
+
+        <div id="sosAlertBox" class="alert-banner hidden">
+          <div><strong>DANGER DETECTED — Are you in real danger?</strong></div>
+          <p class="muted" style="color:#fecaca; margin:6px 0;">Press "I Am Safe" to cancel. Auto-dispatch in:</p>
+          <div id="sosTimer" class="countdown">30s</div>
+          <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+            <button id="cancelSosBtn" class="btn-success">I Am Safe (Cancel)</button>
+            <button id="dispatchNowBtn" class="btn-danger">Dispatch Immediately</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="triggerDangerBtn" class="btn-danger">Simulate Danger Alert (Start 30s Timer)</button>
+          <button id="runAiCheckBtn" class="btn-ghost">Run AI Sensor Evaluation</button>
+        </div>
+
+        <div class="metric-box" style="margin-top:16px;">
+          <div class="muted">AI Assessment & Dispatch Log</div>
+          <pre id="aiLog">Status: Monitoring sensors (Pulse, ESP32-CAM, Uno Button, GPS)...</pre>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide-panel hidden" data-panel="4">
+        <h2>Slide 5: Surrounding Wi-Fi Scanner & Disconnect Alert</h2>
+        <p class="muted">Browse surrounding Wi-Fi networks, connect, and get a high-volume alarm if disconnected.</p>
+
+        <div id="wifiDisconnectAlert" class="alert-banner hidden">
+          <strong>WIFI DISCONNECTED!</strong> High-volume alert active.
+          <button id="stopAlarmBtn" class="btn-ghost" style="margin-left:10px;">Silence Alarm</button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <button id="scanWifiBtn" class="btn-ghost">Scan Surrounding Wi-Fi</button>
+          <button id="simulateDropBtn" class="btn-danger">Simulate Wi-Fi Disconnect Alarm</button>
+          <button id="stopAlarmBtn2" class="btn-ghost">Stop Alarm Sound</button>
+        </div>
+
+        <div id="wifiList"></div>
+      </section>
+
+      <div class="slide-footer-controls">
+        <button id="prevSlideBtn" class="btn-ghost">Previous Slide</button>
+        <button id="nextSlideBtn" class="btn-primary" style="width:auto;">Next Slide</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL FOR FULL-SIZE (LARGE) SD IMAGE INSPECTION -->
+  <div id="imageModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="modalTitle">SD Card Image</strong>
+        <button id="closeModalBtn" class="btn-ghost" style="padding:6px 12px;">Close</button>
+      </div>
+      <img id="modalImg" src="" alt="Large SD Card Capture" />
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:10px;">
+        <span id="modalInfo" class="muted"></span>
+        <a id="modalDownloadLink" class="btn-primary" style="width:auto; text-decoration:none;" download>Download Large Image</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Account Login (Demo: 98765 / 12345) ---
+    const VALID_ACC = "98765";
+    const VALID_PASS = "12345";
+    const LOCATION_PIN = "123456";
+
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const acc = document.getElementById("accNo").value.trim();
+      const pass = document.getElementById("accPass").value.trim();
+      if (acc === VALID_ACC && pass === VALID_PASS) {
+        loginError.textContent = "";
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        document.getElementById("activeAccBadge").textContent = `Acc: ${acc}`;
+      } else {
+        loginError.textContent = "Invalid account number or password. Try 98765 / 12345.";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      appView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      loginForm.reset();
+    });
+
+    // --- 5-Slide Navigation ---
+    let currentSlide = 0;
+    const totalSlides = 5;
+    const tabs = document.querySelectorAll(".slide-tab");
+    const panels = document.querySelectorAll(".slide-panel");
+
+    function showSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      tabs.forEach((t, i) => t.classList.toggle("active", i === currentSlide));
+      panels.forEach((p, i) => p.classList.toggle("hidden", i !== currentSlide));
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => showSlide(Number(tab.dataset.slide)));
+    });
+    document.getElementById("prevSlideBtn").addEventListener("click", () => showSlide(currentSlide - 1));
+    document.getElementById("nextSlideBtn").addEventListener("click", () => showSlide(currentSlide + 1));
+
+    // --- Slide 1: Pulse Rate & Arduino Button ---
+    let bpm = 78;
+    let buttonPressed = false;
+    const pulseHistory = Array.from({ length: 60 }, () => 78);
+    const pulseCanvas = document.getElementById("pulseCanvas");
+    const pulseCtx = pulseCanvas.getContext("2d");
+
+    document.getElementById("toggleButtonBtn").addEventListener("click", () => {
+      buttonPressed = !buttonPressed;
+      const el = document.getElementById("buttonState");
+      if (buttonPressed) {
+        el.textContent = "PRESSED (PANIC SIGNAL SENT)";
+        el.style.color = "#fca5a5";
+        startSosCountdown("Arduino Uno push button pressed");
+      } else {
+        el.textContent = "RELEASED (SAFE)";
+        el.style.color = "#86efac";
+      }
+    });
+
+    setInterval(() => {
+      const delta = Math.floor(Math.random() * 7) - 3 + (buttonPressed ? 28 : 0);
+      bpm = Math.max(55, Math.min(165, 78 + delta));
+      document.getElementById("bpmValue").textContent = `${bpm} BPM`;
+      const statusEl = document.getElementById("bpmStatus");
+      if (bpm > 110) {
+        statusEl.textContent = "Elevated heart rate — possible stress or exertion";
+        statusEl.style.color = "#fca5a5";
+      } else {
+        statusEl.textContent = "Normal resting range (60–100 BPM)";
+        statusEl.style.color = "#9fb0d6";
+      }
+
+      pulseHistory.push(bpm);
+      pulseHistory.shift();
+
+      pulseCanvas.width = pulseCanvas.clientWidth;
+      pulseCtx.clearRect(0, 0, pulseCanvas.width, pulseCanvas.height);
+      pulseCtx.strokeStyle = bpm > 110 ? "#ef4444" : "#38bdf8";
+      pulseCtx.lineWidth = 2.5;
+      pulseCtx.beginPath();
+      pulseHistory.forEach((val, idx) => {
+        const x = (idx / (pulseHistory.length - 1)) * pulseCanvas.width;
+        const norm = (val - 50) / 120;
+        const y = pulseCanvas.height - Math.max(0.1, Math.min(0.9, norm)) * pulseCanvas.height;
+        if (idx === 0) pulseCtx.moveTo(x, y);
+        else pulseCtx.lineTo(x, y);
+      });
+      pulseCtx.stroke();
+    }, 1000);
+
+    // --- Slide 2: ESP32-CAM Wi-Fi + SD Card (Small & Large Images) ---
+    let distressFlag = false;
+    let useSimCam = true;
+    let espBaseUrl = ""; // e.g., "http://192.168.1.50"
+    let sdViewMode = "small"; // "small" | "large"
+
+    const camCanvas = document.getElementById("camCanvas");
+    const camCtx = camCanvas.getContext("2d");
+    const liveStreamImg = document.getElementById("liveStreamImg");
+    const espHeaderStatus = document.getElementById("espHeaderStatus");
+    const espConnNotice = document.getElementById("espConnNotice");
+    const sdGallery = document.getElementById("sdGallery");
+    const sdCountLabel = document.getElementById("sdCountLabel");
+
+    // Helper to create simulated SD card sample images (small vs large resolution)
+    function makeSampleDataUrl(title, isLarge) {
+      const c = document.createElement("canvas");
+      c.width = isLarge ? 800 : 240;
+      c.height = isLarge ? 600 : 180;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0b172e";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = isLarge ? 4 : 2;
+      ctx.strokeRect(12, 12, c.width - 24, c.height - 24);
+      ctx.fillStyle = "#f3f6ff";
+      ctx.font = isLarge ? "bold 26px system-ui" : "bold 13px system-ui";
+      ctx.fillText(title, 24, isLarge ? 56 : 36);
+      ctx.fillStyle = "#86efac";
+      ctx.font = isLarge ? "18px system-ui" : "11px system-ui";
+      ctx.fillText(isLarge ? "SD Card Full Resolution (800x600)" : "SD Thumbnail (240x180)", 24, isLarge ? 92 : 58);
+      return c.toDataURL("image/jpeg", 0.85);
+    }
+
+    let sdFiles = [
+      { name: "IMG_001.jpg", sizeKb: 142, smallUrl: makeSampleDataUrl("SD:/IMG_001.jpg", false), largeUrl: makeSampleDataUrl("SD:/IMG_001.jpg", true) },
+      { name: "IMG_002.jpg", sizeKb: 158, smallUrl: makeSampleDataUrl("SD:/IMG_002.jpg", false), largeUrl: makeSampleDataUrl("SD:/IMG_002.jpg", true) },
+      { name: "SOS_003.jpg", sizeKb: 184, smallUrl: makeSampleDataUrl("SD:/SOS_003.jpg", false), largeUrl: makeSampleDataUrl("SD:/SOS_003.jpg", true) }
+    ];
+
+    function normalizeEspUrl(raw) {
+      let url = raw.trim().replace(/\/+$/, "");
+      if (url && !/^https?:\/\//i.test(url)) {
+        url = "http://" + url;
+      }
+      return url;
+    }
+
+    async function fetchEspSdList() {
+      if (useSimCam || !espBaseUrl) {
+        renderSdGallery();
+        return;
+      }
+      try {
+        sdCountLabel.textContent = "Loading SD card files from ESP32 over Wi-Fi...";
+        // Expected JSON from ESP32: [{"name":"IMG_001.jpg","size":145200}, ...]
+        const res = await fetch(`${espBaseUrl}/sd/list`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const files = await res.json();
+
+        sdFiles = files.map((f) => ({
+          name: f.name,
+          sizeKb: Math.round((f.size || 0) / 1024),
+          // ESP32 serves small thumbnail via ?size=small and full image via ?size=large
+          smallUrl: `${espBaseUrl}/sd/image?file=${encodeURIComponent(f.name)}&size=small`,
+          largeUrl: `${espBaseUrl}/sd/image?file=${encodeURIComponent(f.name)}&size=large`
+        }));
+
+        espHeaderStatus.textContent = "ESP32-CAM: Wi-Fi Connected";
+        espHeaderStatus.className = "pill ok";
+        espConnNotice.innerHTML = `Connected to <strong>${espBaseUrl}</strong> over Wi-Fi.`;
+        renderSdGallery();
+      } catch (err) {
+        espHeaderStatus.textContent = "ESP32-CAM: Unreachable";
+        espHeaderStatus.className = "pill warn";
+        espConnNotice.innerHTML = `<span style="color:#fca5a5;">Could not reach ${espBaseUrl} (${err.message}). Check Wi-Fi & allow insecure HTTP content in browser settings if on HTTPS.</span>`;
+      }
+    }
+
+    function renderSdGallery() {
+      sdGallery.className = `sd-grid ${sdViewMode === "large" ? "large-view" : "small-view"}`;
+      sdCountLabel.textContent = `Showing ${sdFiles.length} SD card image(s) in ${sdViewMode.toUpperCase()} mode`;
+      sdGallery.innerHTML = "";
+
+      if (sdFiles.length === 0) {
+        sdGallery.innerHTML = `<div class="muted">No images found on SD card.</div>`;
+        return;
+      }
+
+      sdFiles.forEach((item) => {
+        const imgSrc = sdViewMode === "large" ? item.largeUrl : item.smallUrl;
+        const card = document.createElement("div");
+        card.className = "sd-card";
+        card.innerHTML = `
+          <img src="${imgSrc}" alt="${item.name}" loading="lazy" />
+          <div class="sd-meta">
+            <div><strong>${item.name}</strong> <span class="muted">(${item.sizeKb} KB)</span></div>
+            <div class="sd-actions">
+              <button type="button" class="btn-ghost view-small-btn">Small</button>
+              <button type="button" class="btn-primary view-large-btn">Large</button>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector("img");
+        imgEl.addEventListener("click", () => openImageModal(item, "large"));
+        card.querySelector(".view-small-btn").addEventListener("click", () => openImageModal(item, "small"));
+        card.querySelector(".view-large-btn").addEventListener("click", () => openImageModal(item, "large"));
+
+        sdGallery.appendChild(card);
+      });
+    }
+
+    // Modal handlers for viewing Small or Large image clearly
+    const imageModal = document.getElementById("imageModal");
+    function openImageModal(item, sizeType) {
+      const isLarge = sizeType === "large";
+      const src = isLarge ? item.largeUrl : item.smallUrl;
+      document.getElementById("modalTitle").textContent = `${item.name} — ${isLarge ? "Large (Full Resolution)" : "Small (Thumbnail)"}`;
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalInfo").textContent = `File: ${item.name} • Size: ${item.sizeKb} KB • Mode: ${sizeType.toUpperCase()}`;
+      const dl = document.getElementById("modalDownloadLink");
+      dl.href = item.largeUrl;
+      dl.download = item.name;
+      imageModal.classList.remove("hidden");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      imageModal.classList.add("hidden");
+    });
+
+    document.getElementById("btnSmallMode").addEventListener("click", () => {
+      sdViewMode = "small";
+      document.getElementById("btnSmallMode").classList.add("active");
+      document.getElementById("btnLargeMode").classList.remove("active");
+      renderSdGallery();
+    });
+
+    document.getElementById("btnLargeMode").addEventListener("click", () => {
+      sdViewMode = "large";
+      document.getElementById("btnLargeMode").classList.add("active");
+      document.getElementById("btnSmallMode").classList.remove("active");
+      renderSdGallery();
+    });
+
+    document.getElementById("connectEspBtn").addEventListener("click", () => {
+      const normalized = normalizeEspUrl(document.getElementById("espIpInput").value);
+      if (!normalized) {
+        alert("Enter your ESP32-CAM IP address first (e.g. 192.168.1.50).");
+        return;
+      }
+      espBaseUrl = normalized;
+      useSimCam = false;
+      camCanvas.classList.add("hidden");
+      liveStreamImg.classList.remove("hidden");
+      liveStreamImg.src = `${espBaseUrl}:81/stream`;
+      fetchEspSdList();
+    });
+
+    document.getElementById("simCamBtn").addEventListener("click", () => {
+      useSimCam = true;
+      espBaseUrl = "";
+      liveStreamImg.src = "";
+      liveStreamImg.classList.add("hidden");
+      camCanvas.classList.remove("hidden");
+      espHeaderStatus.textContent = "ESP32-CAM: Simulated";
+      espHeaderStatus.className = "pill warn";
+      espConnNotice.innerHTML = `Mode: <strong>Simulated ESP32-CAM</strong>`;
+      renderSdGallery();
+    });
+
+    document.getElementById("captureSdBtn").addEventListener("click", async () => {
+      if (useSimCam || !espBaseUrl) {
+        const nextNum = String(sdFiles.length + 1).padStart(3, "0");
+        const name = `CAP_${nextNum}.jpg`;
+        sdFiles.unshift({
+          name,
+          sizeKb: 165,
+          smallUrl: makeSampleDataUrl(`SD:/${name}`, false),
+          largeUrl: makeSampleDataUrl(`SD:/${name}`, true)
+        });
+        renderSdGallery();
+        return;
+      }
+      try {
+        await fetch(`${espBaseUrl}/sd/capture`);
+        await fetchEspSdList();
+      } catch (err) {
+        alert(`Failed to trigger SD capture on ESP32: ${err.message}`);
+      }
+    });
+
+    document.getElementById("refreshSdBtn").addEventListener("click", fetchEspSdList);
+
+    document.getElementById("toggleDistressBtn").addEventListener("click", () => {
+      distressFlag = !distressFlag;
+      document.getElementById("visionLabel").textContent = distressFlag
+        ? "ALERT: Rapid movement / distress posture detected by ESP32-CAM AI"
+        : "Person in frame • Clear surroundings";
+    });
+
+    setInterval(() => {
+      if (!useSimCam) return;
+      camCanvas.width = camCanvas.clientWidth;
+      camCtx.fillStyle = distressFlag ? "#2a0d14" : "#0b1528";
+      camCtx.fillRect(0, 0, camCanvas.width, camCanvas.height);
+
+      camCtx.strokeStyle = distressFlag ? "#ef4444" : "#22c55e";
+      camCtx.lineWidth = 2;
+      const boxW = 140;
+      const boxH = 150;
+      const boxX = camCanvas.width / 2 - boxW / 2 + Math.sin(Date.now() / 400) * 18;
+      const boxY = camCanvas.height / 2 - boxH / 2;
+      camCtx.strokeRect(boxX, boxY, boxW, boxH);
+
+      camCtx.fillStyle = "#f3f6ff";
+      camCtx.font = "13px system-ui";
+      camCtx.fillText(
+        `ESP32-CAM SIM | ${distressFlag ? "THREAT CONFIDENCE: 92%" : "SAFE: 97%"}`,
+        14,
+        24
+      );
+    }, 250);
+
+    // --- Slide 3: PIN-Protected Phone Location ---
+    document.getElementById("unlockLocBtn").addEventListener("click", () => {
+      const enteredPin = document.getElementById("locPinInput").value.trim();
+      const pinError = document.getElementById("pinError");
+      if (enteredPin !== LOCATION_PIN) {
+        pinError.textContent = "Incorrect PIN. Use 123456 to allow phone location.";
+        return;
+      }
+      pinError.textContent = "";
+      document.getElementById("pinGate").classList.add("hidden");
+      const phoneBox = document.getElementById("phoneLocBox");
+      phoneBox.classList.remove("hidden");
+
+      if (!navigator.geolocation) {
+        document.getElementById("phoneCoords").textContent = "Geolocation is not supported in this browser.";
+        return;
+      }
+
+      navigator.geolocation.watchPosition(
+        (pos) => {
+          document.getElementById("phoneCoords").textContent =
+            `Phone Allowed & Tracking — Lat: ${pos.coords.latitude.toFixed(5)}, Lng: ${pos.coords.longitude.toFixed(5)} (±${Math.round(pos.coords.accuracy)}m)`;
+        },
+        (err) => {
+          document.getElementById("phoneCoords").textContent = `Location permission/error: ${err.message}`;
+        },
+        { enableHighAccuracy: true }
+      );
+    });
+
+    // --- Slide 4: AI Analysis & 30s SOS Countdown ---
+    let sosInterval = null;
+    let remainingSec = 30;
+    const aiLog = document.getElementById("aiLog");
+    const sosAlertBox = document.getElementById("sosAlertBox");
+    const sosTimer = document.getElementById("sosTimer");
+
+    function logEvent(msg) {
+      const time = new Date().toLocaleTimeString();
+      aiLog.textContent = `[${time}] ${msg}\n` + aiLog.textContent;
+    }
+
+    function dispatchEmergency(reason) {
+      clearInterval(sosInterval);
+      sosInterval = null;
+      sosAlertBox.classList.add("hidden");
+      logEvent(`EMERGENCY DISPATCHED! Reason: ${reason} | GPS: 13.5136, 75.8069 | Contacts & local emergency services notified.`);
+    }
+
+    function startSosCountdown(reason) {
+      if (sosInterval) return;
+      remainingSec = 30;
+      sosTimer.textContent = `${remainingSec}s`;
+      sosAlertBox.classList.remove("hidden");
+      logEvent(`Danger check started (${reason}). Asking user if in real danger...`);
+
+      sosInterval = setInterval(() => {
+        remainingSec -= 1;
+        sosTimer.textContent = `${remainingSec}s`;
+        if (remainingSec <= 0) {
+          dispatchEmergency(`${reason} (no response in 30s)`);
+        }
+      }, 1000);
+    }
+
+    document.getElementById("triggerDangerBtn").addEventListener("click", () => {
+      startSosCountdown("Manual danger simulation");
+    });
+
+    document.getElementById("cancelSosBtn").addEventListener("click", () => {
+      clearInterval(sosInterval);
+      sosInterval = null;
+      sosAlertBox.classList.add("hidden");
+      buttonPressed = false;
+      distressFlag = false;
+      document.getElementById("buttonState").textContent = "RELEASED (SAFE)";
+      document.getElementById("buttonState").style.color = "#86efac";
+      logEvent("User confirmed SAFE. 30s emergency dispatch cancelled.");
+    });
+
+    document.getElementById("dispatchNowBtn").addEventListener("click", () => {
+      dispatchEmergency("Confirmed by user / immediate dispatch");
+    });
+
+    document.getElementById("runAiCheckBtn").addEventListener("click", () => {
+      const riskScore = (distressFlag ? 50 : 10) + (bpm > 110 ? 30 : 5) + (buttonPressed ? 40 : 0);
+      logEvent(`AI Sensor Score: ${riskScore}/100 (BPM=${bpm}, DistressCam=${distressFlag}, Button=${buttonPressed})`);
+      if (riskScore >= 60) {
+        startSosCountdown("AI multi-sensor threshold exceeded");
+      }
+    });
+
+    // --- Slide 5: Wi-Fi Scanner & High-Volume Disconnect Alarm ---
+    const wifiListEl = document.getElementById("wifiList");
+    const wifiDisconnectAlert = document.getElementById("wifiDisconnectAlert");
+    let connectedSsid = "Guardian_Home_5G";
+    let audioCtx = null;
+    let alarmOsc = null;
+
+    const sampleNetworks = [
+      { ssid: "Guardian_Home_5G", signal: "-38 dBm", security: "WPA2" },
+      { ssid: "SafeZone_Public", signal: "-54 dBm", security: "WPA2" },
+      { ssid: "Library_Mesh_02", signal: "-67 dBm", security: "WPA3" },
+      { ssid: "Campus_IoT_Node", signal: "-72 dBm", security: "WPA2" }
+    ];
+
+    function renderWifiList() {
+      wifiListEl.innerHTML = "";
+      sampleNetworks.forEach((net) => {
+        const isConn = connectedSsid === net.ssid;
+        const row = document.createElement("div");
+        row.className = "wifi-item";
+        row.innerHTML = `
+          <div>
+            <strong>${net.ssid}</strong>
+            <div class="muted">Signal: ${net.signal} • ${net.security}</div>
+          </div>
+          <div>
+            ${isConn
+              ? `<span class="pill ok">Connected</span> <button class="btn-ghost" data-drop="${net.ssid}">Disconnect</button>`
+              : `<button class="btn-primary" style="width:auto;" data-connect="${net.ssid}">Connect</button>`}
+          </div>
+        `;
+        wifiListEl.appendChild(row);
+      });
+
+      wifiListEl.querySelectorAll("[data-connect]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          connectedSsid = btn.dataset.connect;
+          stopAlarm();
+          wifiDisconnectAlert.classList.add("hidden");
+          renderWifiList();
+        });
+      });
+
+      wifiListEl.querySelectorAll("[data-drop]").forEach((btn) => {
+        btn.addEventListener("click", () => triggerWifiDisconnectAlarm());
+      });
+    }
+
+    function playHighAlarm() {
+      if (alarmOsc) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioCtx = new AudioContext();
+      alarmOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      alarmOsc.type = "sawtooth";
+      alarmOsc.frequency.setValueAtTime(980, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+      alarmOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+      alarmOsc.start();
+    }
+
+    function stopAlarm() {
+      if (alarmOsc) {
+        alarmOsc.stop();
+        alarmOsc.disconnect();
+        alarmOsc = null;
+      }
+      if (audioCtx) {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    }
+
+    function triggerWifiDisconnectAlarm() {
+      connectedSsid = null;
+      renderWifiList();
+      wifiDisconnectAlert.classList.remove("hidden");
+      playHighAlarm();
+    }
+
+    document.getElementById("scanWifiBtn").addEventListener("click", renderWifiList);
+    document.getElementById("simulateDropBtn").addEventListener("click", triggerWifiDisconnectAlarm);
+    document.getElementById("stopAlarmBtn").addEventListener("click", () => {
+      stopAlarm();
+      wifiDisconnectAlert.classList.add("hidden");
+    });
+    document.getElementById("stopAlarmBtn2").addEventListener("click", stopAlarm);
+
+    window.addEventListener("offline", triggerWifiDisconnectAlarm);
+
+    renderWifiList();
+    renderSdGallery();
+  </script>
+</body>
+</html>
